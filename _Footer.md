@@ -1,1 +1,1 @@
-Fork of [noanonoa/flappy-bird](https://github.com/noanonoa/flappy-bird) | Wiki maintained with [Claude Code](https://claude.ai)
+Made with ❤️ by [Jonathan Peris](https://jonathanperis.github.io/) | Claude Code
