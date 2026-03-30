@@ -1,1 +1,1 @@
-Built with HTML5 Canvas + JavaScript | Wiki maintained with [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
+Fork of [noanonoa/flappy-bird](https://github.com/noanonoa/flappy-bird) | Wiki maintained with [Claude Code](https://claude.ai)
