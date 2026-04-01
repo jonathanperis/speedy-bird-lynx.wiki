@@ -6,7 +6,7 @@
 - **Java 17** and **Android SDK** (for Android builds)
 - **Xcode 15+** and **CocoaPods** (for iOS builds)
 
-## Quick Start (Web/Dev Server)
+## Quick Start
 
 ```bash
 git clone https://github.com/jonathanperis/speedy-bird-lynx.git
@@ -29,8 +29,9 @@ npm run build
 ```
 
 This outputs:
-- `dist/main.lynx.bundle` — Native bundle for Android/iOS
-- `dist/main.web.bundle` — Web bundle
+
+- `dist/main.lynx.bundle` — native bundle for Android/iOS
+- `dist/main.web.bundle` — web bundle
 
 ## Android
 

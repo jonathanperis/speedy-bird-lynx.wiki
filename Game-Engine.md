@@ -22,10 +22,10 @@ STATE_READY (0) ──tap──> STATE_PLAY (1) ──collision──> STATE_OVE
 
 The loop runs via `setInterval(tick, 17)` targeting ~60 FPS. Each tick:
 
-1. **Update bird** — Apply gravity, update velocity, clamp position, compute rotation, advance animation frame
-2. **Update pipes** — Spawn new pipes on interval, move all pipes left, despawn off-screen pipes (incrementing score), check collisions
-3. **Update scenery** — Scroll background and ground at their respective speeds
-4. **Push render state** — Call `setRenderState()` with the current snapshot for React to render
+1. **Update bird** — apply gravity, update velocity, clamp position, compute rotation, advance animation frame
+2. **Update pipes** — spawn new pipes on interval, move all pipes left, despawn off-screen pipes (incrementing score), check collisions
+3. **Update scenery** — scroll background and ground at their respective speeds
+4. **Push render state** — call `setRenderState()` with the current snapshot for React to render
 
 ## Physics
 
@@ -33,7 +33,7 @@ All values are in pixels per frame (at 60 FPS):
 
 | Parameter | Value | Effect |
 |-----------|-------|--------|
-| Gravity | 0.28 px/frame^2 | Downward acceleration |
+| Gravity | 0.28 px/frame² | Downward acceleration |
 | Flap velocity | -7.25 px/frame | Upward impulse on tap |
 | Pipe base speed | 2.7 px/frame | Horizontal scroll speed |
 | Speed scaling | +1% per pipe | `speed = 2.7 * (1 + score * 0.01)` |
@@ -56,9 +56,9 @@ During nose dive, the animation frame is locked to frame 1 (wings level).
 
 The bird has a 4-frame cycle: `bird-0, bird-1, bird-2, bird-1` (ping-pong).
 
-- **Ready state**: Frame advances every 20 ticks (slow flutter)
-- **Play state**: Frame advances every 4 ticks (fast flapping)
-- **Over state**: Locked to frame 2 (wings up) with nose-dive rotation
+- **Ready state**: frame advances every 20 ticks (slow flutter)
+- **Play state**: frame advances every 4 ticks (fast flapping)
+- **Over state**: locked to frame 2 (wings up) with nose-dive rotation
 
 ## Collision Detection
 
@@ -80,10 +80,10 @@ Ground collision triggers when `birdY + BIRD_H/2 >= CANVAS_HEIGHT - GROUND_H`.
 
 ## Pipe Spawning
 
-- **Interval**: Every 77 frames (~1.3s), adjusted by speed: `Math.max(20, Math.round(77 / speedMultiplier))`
-- **Y position**: Random between -200 and -80 (controls gap vertical placement)
+- **Interval**: every 77 frames (~1.3s), adjusted by speed: `Math.max(20, Math.round(77 / speedMultiplier))`
+- **Y position**: random between -200 and -80 (controls gap vertical placement)
 - **Gap size**: 150px fixed
-- **Despawn**: When `pipe.x < -55` (fully off-screen left), score increments
+- **Despawn**: when `pipe.x < -55` (fully off-screen left), score increments
 
 ## Scoring and Medals
 

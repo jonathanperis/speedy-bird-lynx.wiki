@@ -48,11 +48,11 @@ App
 
 ## Rendering Approach
 
-Lynx has **no canvas element**. All visuals are composed from built-in elements:
+Lynx has no canvas element. All visuals are composed from built-in elements:
 
-- **`<view>`** — Containers and positioning via CSS transforms
-- **`<image>`** — Sprites loaded as individual PNGs
-- **`<text>`** — Score display on the game over panel
+- `<view>` — containers and positioning via CSS transforms
+- `<image>` — sprites loaded as individual PNGs
+- `<text>` — score display on the game over panel
 
 Every game entity is absolutely positioned at `top: 0, left: 0` and moved using CSS `transform: translate(Xpx, Ypx)`. This avoids layout recalculations — the engine only updates transform strings.
 
@@ -71,7 +71,7 @@ The game loop (`setInterval` at 17ms) runs on the background thread. It updates 
 
 The `useGameEngine` hook manages all game state:
 
-- **`engine.current`** — Mutable ref holding physics state (position, velocity, pipe list). Updated every tick without triggering renders.
+- **`engine.current`** — mutable ref holding physics state (position, velocity, pipe list). Updated every tick without triggering renders.
 - **`renderState`** — React state snapshot pushed to components via `setRenderState()`. Only updated at the end of each tick.
 
-This separation means physics calculations don't allocate React objects — only the final render snapshot does.
+This separation means physics calculations do not allocate React objects — only the final render snapshot does.

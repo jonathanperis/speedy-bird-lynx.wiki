@@ -4,21 +4,21 @@ All automation runs on GitHub Actions. Workflows are in `.github/workflows/`.
 
 ## Workflow Overview
 
-| Workflow | File | Trigger | What it does |
+| Workflow | File | Trigger | Description |
 |----------|------|---------|-------------|
-| **CI** | `ci.yml` | Push/PR to `main` | Install, type-check, build Lynx bundles |
-| **Deploy Web** | `deploy-web.yml` | Push to `main` | Deploy `docs/` to GitHub Pages |
-| **Build Android** | `build-android.yml` | Push to `main`, tags, manual | Build signed APK, create GitHub Release |
-| **Build iOS** | `build-ios.yml` | Tags, manual | Build iOS archive (unsigned) |
-| **Release** | `release.yml` | Version tags (`v*`) | Collect artifacts, create full GitHub Release |
+| Build Check | `build-check.yml` | Push/PR to `main` | Type-check and build Lynx bundles |
+| Deploy Web | `deploy-web.yml` | Push to `main` | Deploy `docs/` to GitHub Pages |
+| Build Android | `build-android.yml` | Push to `main`, `v*` tags, manual | Build signed APK, create GitHub Release |
+| Build iOS | `build-ios.yml` | `v*` tags, manual | Build iOS archive (unsigned) |
+| Release | `release.yml` | `v*` tags, manual | Full release pipeline with all artifacts |
 
-## CI Workflow
+## Build Check
 
 Runs on every push and pull request. Validates the codebase compiles and builds:
 
-1. `npm ci` — Install dependencies
+1. `npm ci` — install dependencies
 2. `npx tsc --noEmit` — TypeScript type-checking
-3. `npm run build` — Build Lynx and web bundles
+3. `npm run build` — build Lynx and web bundles
 4. Upload bundles as artifact (14-day retention)
 
 ## Deploy Web
@@ -29,13 +29,13 @@ Deploys the `docs/` directory (standalone canvas game) to GitHub Pages on every 
 
 The main production workflow. On every push to `main`:
 
-1. **Version computation** — From git tag (`v1.2.3` -> `1.2.3`) or short SHA (`0.0.0-a1b2c3d`)
+1. **Version computation** — from git tag (`v1.2.3` → `1.2.3`) or short SHA (`0.0.0-a1b2c3d`)
 2. **Build Lynx bundle** — `npm run build`
-3. **Copy bundle** — Into `android/app/src/main/assets/`
-4. **Decode keystore** — From `KEYSTORE_BASE64` secret
+3. **Copy bundle** — into `android/app/src/main/assets/`
+4. **Decode keystore** — from `KEYSTORE_BASE64` secret
 5. **Gradle build** — `./gradlew assembleRelease` with signing env vars
-6. **Git tag** — Creates `build/<version>` tag on `main` pushes
-7. **GitHub Release** — Creates a release (pre-release for `main`, full for `v*` tags) with APK attached
+6. **Git tag** — creates `build/<version>` tag on `main` pushes
+7. **GitHub Release** — creates a release with APK attached
 
 ### Android Signing Secrets
 
@@ -63,6 +63,6 @@ Scaffolded but requires manual setup:
 
 Currently builds an unsigned archive. See the workflow file header for detailed setup instructions.
 
-## Release Workflow
+## Release
 
-Triggered by version tags (`v*`). Builds Lynx bundles and conditionally builds Android/iOS if their native projects exist. Creates a GitHub Release with all available artifacts and auto-generated release notes.
+Triggered by version tags (`v*`) or manual dispatch. Builds Lynx bundles and conditionally builds Android/iOS if their native projects exist. Creates a GitHub Release with all available artifacts and auto-generated release notes.

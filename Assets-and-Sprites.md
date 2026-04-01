@@ -35,7 +35,7 @@ assets/
     └── sfx_swooshing.wav       # Game reset
 ```
 
-## How Assets are Loaded
+## How Assets Are Loaded
 
 In the Lynx app, assets are loaded via `require()` at the module level:
 
@@ -52,10 +52,10 @@ The Rspeedy bundler resolves these to URLs (dev server) or embeds them in the bu
 
 ## Pipe Rendering
 
-Pipes use a **tile-based approach** instead of stretching a single image. Each pipe is composed of:
+Pipes use a tile-based approach instead of stretching a single image. Each pipe is composed of:
 
-1. **Body tiles** — Repeated vertically to fill the pipe height (extends well past the screen edge)
-2. **Mouth tile** — Placed at the opening where the bird flies through
+1. **Body tiles** — repeated vertically to fill the pipe height (extends well past the screen edge)
+2. **Mouth tile** — placed at the opening where the bird flies through
 
 This avoids visual stretching artifacts and matches the original game's pixel-art style. Each tile is 55px wide and ~53px tall.
 

@@ -1,6 +1,6 @@
 # Native Host Apps
 
-Lynx bundles don't run standalone — they need a thin native shell that embeds the Lynx runtime and loads the bundle. This project includes host apps for Android (complete) and iOS (source files).
+Lynx bundles do not run standalone — they need a thin native shell that embeds the Lynx runtime and loads the bundle. This project includes host apps for Android (complete) and iOS (source files).
 
 ## Android
 
@@ -40,10 +40,11 @@ The Android host app is a minimal Kotlin application in `android/`.
 ### Signing
 
 The `build.gradle.kts` reads signing configuration from environment variables:
-- `KEYSTORE_FILE` — Path to keystore file
-- `KEYSTORE_PASSWORD` — Keystore password
-- `KEY_ALIAS` — Key alias
-- `KEY_PASSWORD` — Key password
+
+- `KEYSTORE_FILE` — path to keystore file
+- `KEYSTORE_PASSWORD` — keystore password
+- `KEY_ALIAS` — key alias
+- `KEY_PASSWORD` — key password
 
 These are populated by CI from GitHub Secrets. For local release builds, set them in your shell or use a `local.properties` file.
 
@@ -65,17 +66,17 @@ The iOS host app source files are in `ios/`. An Xcode project must be created ma
 
 ### Setup Steps
 
-1. **Open Xcode** > File > New > Project > App
+1. Open Xcode > File > New > Project > App
    - Product Name: `SpeedyBird`
    - Bundle Identifier: `com.jonathanperis.speedybird`
    - Language: Swift
-2. **Delete** the auto-generated Swift files
-3. **Add** all files from `ios/SpeedyBird/` to the project
-4. **Build Settings** > Swift Compiler > Objective-C Bridging Header > set to `SpeedyBird/SpeedyBird-Bridging-Header.h`
-5. **Build Settings** > User Script Sandboxing > set to **NO**
-6. **Terminal**: `cd ios && pod install`
-7. **Open** `SpeedyBird.xcworkspace` (not `.xcodeproj`)
-8. **Build Phases** > Copy Bundle Resources > add `main.lynx.bundle`
+2. Delete the auto-generated Swift files
+3. Add all files from `ios/SpeedyBird/` to the project
+4. Build Settings > Swift Compiler > Objective-C Bridging Header > set to `SpeedyBird/SpeedyBird-Bridging-Header.h`
+5. Build Settings > User Script Sandboxing > set to **NO**
+6. Terminal: `cd ios && pod install`
+7. Open `SpeedyBird.xcworkspace` (not `.xcodeproj`)
+8. Build Phases > Copy Bundle Resources > add `main.lynx.bundle`
 
 ### Apple Developer Program
 
