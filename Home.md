@@ -1,36 +1,15 @@
-# Flappy Bird
+# Speedy Bird Wiki
 
-A browser-based clone of the classic Flappy Bird game, built entirely with HTML5 Canvas and vanilla JavaScript.
+Welcome to the **Speedy Bird** wiki — a Flappy Bird clone built with [Lynx](https://lynxjs.org/) (ReactLynx + TypeScript) that runs natively on Android, iOS, and Web from a single codebase.
 
-This is a fork of [noanonoa/flappy-bird](https://github.com/noanonoa/flappy-bird).
-
-## What Is This?
-
-Flappy Bird is a side-scrolling game where you control a bird flying through gaps between pipes. Tap or press spacebar to flap and stay airborne. Each set of pipes you pass earns one point. Hit a pipe or the ground and it is game over.
-
-## Technology
-
-| Layer | Technology |
-|-------|-----------|
-| Markup | HTML5 with `<canvas>` |
-| Styling | CSS3 (Carter One font, dark background) |
-| Logic | Vanilla JavaScript (no frameworks) |
-| Rendering | Canvas 2D API with sprite sheets |
-| Audio | HTML5 `<audio>` elements (WAV files) |
-
-## How to Play
-
-1. Open `index.html` in any modern browser
-2. Click the canvas or press **Spacebar** to start
-3. Each click/spacebar press makes the bird flap upward
-4. Navigate through the gaps between pipes
-5. Your score increases by 1 for each pipe pair you pass
-6. On game over, your current score and best score are displayed
-7. Click or press spacebar to restart
+**[Play in your browser](https://jonathanperis.github.io/speedy-bird-lynx/)** | **[GitHub Repository](https://github.com/jonathanperis/speedy-bird-lynx)** | **[Releases (APK Downloads)](https://github.com/jonathanperis/speedy-bird-lynx/releases)**
 
 ## Pages
 
-- [[Game Mechanics|game_mechanics]] -- Gravity, collision, scoring, and game states
-- [[Code Walkthrough|code_walkthrough]] -- How main.js is structured
-- [[Assets|assets]] -- Sprites, audio files, and credits
-- [[Getting Started|getting_started]] -- How to run locally
+- **[Getting Started](Getting-Started)** — How to set up the project, run the dev server, and build for each platform
+- **[Architecture](Architecture)** — Project structure, component overview, and how the dual-threaded Lynx model works
+- **[Game Engine](Game-Engine)** — Physics, collision detection, state machine, and the game loop
+- **[Assets and Sprites](Assets-and-Sprites)** — How sprites, audio, and visual assets are organized and loaded
+- **[CI/CD Pipeline](CI-CD-Pipeline)** — GitHub Actions workflows for building, signing, and releasing
+- **[Native Host Apps](Native-Host-Apps)** — Android and iOS native shells that embed the Lynx runtime
+- **[About Lynx](About-Lynx)** — What Lynx is, how it differs from React Native and WebViews, and why we chose it
