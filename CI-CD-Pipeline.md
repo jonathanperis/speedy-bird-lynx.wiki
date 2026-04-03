@@ -6,8 +6,9 @@ All automation runs on GitHub Actions. Workflows are in `.github/workflows/`.
 
 | Workflow | File | Trigger | Description |
 |----------|------|---------|-------------|
-| Build Check | `build-check.yml` | Push/PR to `main` | Type-check and build Lynx bundles |
-| Deploy Web | `deploy-web.yml` | Push to `main` | Deploy `docs/` to GitHub Pages |
+| Build Check | `ci.yml` | Push/PR to `main` | Type-check and build Lynx bundles |
+| CodeQL | `codeql.yml` | Push/PR to `main`, weekly | Security and quality analysis |
+| Deploy Web | `deploy.yml` | Push to `main` | Deploy `docs/` to GitHub Pages |
 | Build Android | `build-android.yml` | Push to `main`, `v*` tags, manual | Build signed APK, create GitHub Release |
 | Build iOS | `build-ios.yml` | `v*` tags, manual | Build iOS archive (unsigned) |
 | Release | `release.yml` | `v*` tags, manual | Full release pipeline with all artifacts |
